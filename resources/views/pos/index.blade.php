@@ -27,7 +27,7 @@
         <div class="lg:col-span-7 flex flex-col bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden p-4">
             <!-- Input Cari Barang Instan -->
             <div class="relative mb-3">
-                <input type="text" x-ref="searchInput" x-model="searchQuery" @input.debounce.300ms="searchItems()" 
+                <input type="text" x-ref="searchInput" x-model="searchQuery" @input.debounce.300ms="searchItems()" @keydown.enter.prevent="addFirstSearchResult()"
                        placeholder="Cari suku cadang (Kode, Nama, atau Part Number)... [F2]" 
                        class="w-full pl-10 pr-4 py-3 text-sm rounded-xl border-slate-200 focus:border-blue-500 focus:ring-blue-500 font-medium">
                 <div class="absolute left-3.5 top-3.5 text-slate-400">
@@ -335,6 +335,12 @@
                     .catch(() => {
                         this.isLoading = false;
                     });
+            },
+
+            addFirstSearchResult() {
+                if (this.products.length > 0 && this.products[0].stock > 0) {
+                    this.addToCart(this.products[0]);
+                }
             },
 
             addToCart(product) {

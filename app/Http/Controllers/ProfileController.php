@@ -48,6 +48,19 @@ class ProfileController extends Controller
 
         $user = $request->user();
 
+        if ($user->role === 'pemilik' && \App\Models\User::where('role', 'pemilik')->count() <= 1) {
+            return back()->with('error', 'Akun tidak dapat dihapus karena sistem harus memiliki minimal satu Pemilik.');
+        }
+
+        $hasTransactions = \App\Models\Sale::where('cashier_id', $user->id)->exists()
+            || \App\Models\Purchase::where('created_by', $user->id)->exists()
+            || \App\Models\PartnerOutput::where('created_by', $user->id)->exists()
+            || \App\Models\StockAdjustment::where('created_by', $user->id)->exists();
+
+        if ($hasTransactions) {
+            return back()->with('error', 'Akun tidak dapat dihapus karena sudah memiliki riwayat transaksi.');
+        }
+
         Auth::logout();
 
         $user->delete();

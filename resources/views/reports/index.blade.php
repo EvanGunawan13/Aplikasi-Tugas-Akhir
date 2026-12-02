@@ -25,6 +25,14 @@
     </div>
 
     <!-- Filter Bar Presets & Custom Date -->
+    @if ($errors->any())
+        <div class="p-4 bg-rose-50 border-l-4 border-rose-500 text-rose-800 text-xs rounded-xl">
+            @foreach ($errors->all() as $error)
+                <p class="font-semibold">{{ $error }}</p>
+            @endforeach
+        </div>
+    @endif
+
     <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4">
         <form method="GET" action="{{ route('reports.index') }}" class="space-y-3">
             <!-- Preset Buttons -->

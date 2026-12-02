@@ -124,6 +124,10 @@ class ProductController extends Controller
 
         ActivityLog::record('create', 'product', "Menambahkan suku cadang {$product->code} - {$product->name}");
 
+        if ((float) $product->sell_price < (float) $product->buy_price) {
+            return redirect()->route('products.index')->with('warning', "Barang {$product->name} berhasil ditambahkan, namun harga jual lebih rendah dari harga beli (potensi rugi).");
+        }
+
         return redirect()->route('products.index')->with('success', "Barang {$product->name} berhasil ditambahkan.");
     }
 
@@ -180,6 +184,10 @@ class ProductController extends Controller
         }
 
         ActivityLog::record('update', 'product', "Memperbarui suku cadang {$product->code}");
+
+        if ((float) $product->sell_price < (float) $product->buy_price) {
+            return redirect()->route('products.index')->with('warning', "Barang {$product->name} berhasil diperbarui, namun harga jual lebih rendah dari harga beli (potensi rugi).");
+        }
 
         return redirect()->route('products.index')->with('success', "Barang {$product->name} berhasil diperbarui.");
     }

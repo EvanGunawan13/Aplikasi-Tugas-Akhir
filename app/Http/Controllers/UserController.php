@@ -110,6 +110,16 @@ class UserController extends Controller
             return back()->with('error', 'Anda tidak dapat menghapus akun Anda sendiri.');
         }
 
+        // Cek apakah user sudah memiliki riwayat transaksi agar riwayat tidak ikut terhapus
+        $hasTransactions = \App\Models\Sale::where('cashier_id', $user->id)->exists()
+            || \App\Models\Purchase::where('created_by', $user->id)->exists()
+            || \App\Models\PartnerOutput::where('created_by', $user->id)->exists()
+            || \App\Models\StockAdjustment::where('created_by', $user->id)->exists();
+
+        if ($hasTransactions) {
+            return back()->with('error', 'Akun tidak dapat dihapus karena sudah memiliki riwayat transaksi. Silakan nonaktifkan akun saja.');
+        }
+
         $name = $user->name;
         $user->delete();
         ActivityLog::record('delete', 'user', "Menghapus akun {$name}");

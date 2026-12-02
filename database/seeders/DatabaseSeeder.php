@@ -192,7 +192,7 @@ class DatabaseSeeder extends Seeder
             // Gasket & Paking
             ['code' => 'GSK-HED-6D16T', 'part_number' => 'ME071313-MET', 'name' => 'Gasket Cylinder Head Mitsubishi 6D16T Plat Besi', 'category' => 'Gasket & Paking', 'unit' => 'Pcs', 'buy_price' => 410000, 'sell_price' => 530000, 'stock' => 11, 'min_stock' => 3, 'rack' => 'D-02-1'],
             ['code' => 'GSK-HED-S6D102', 'part_number' => '6735-11-1810', 'name' => 'Head Gasket Komatsu S6D102 / Cummins 6BT', 'category' => 'Gasket & Paking', 'unit' => 'Pcs', 'buy_price' => 480000, 'sell_price' => 620000, 'stock' => 10, 'min_stock' => 3, 'rack' => 'D-02-1'],
-            ['code' => 'GSK-OVH-PC200-7', 'part_number' => '6738-K1-9901', 'name' => 'Full Engine Overhaul Gasket Kit Komatsu PC200-7', 'category' => 'Gasket & Paking', 'unit' => 'Set', 'buy_price' => 1650000, 'sell_price' => 210000, 'stock' => 4, 'min_stock' => 2, 'rack' => 'D-02-1'],
+            ['code' => 'GSK-OVH-PC200-7', 'part_number' => '6738-K1-9901', 'name' => 'Full Engine Overhaul Gasket Kit Komatsu PC200-7', 'category' => 'Gasket & Paking', 'unit' => 'Set', 'buy_price' => 1650000, 'sell_price' => 2100000, 'stock' => 4, 'min_stock' => 2, 'rack' => 'D-02-1'],
             ['code' => 'LEM-TRI-BOND-1104', 'part_number' => 'TB-1104-GRAY', 'name' => 'ThreeBond 1104 Rubber Gasket Sealer (100g)', 'category' => 'Gasket & Paking', 'unit' => 'Pcs', 'buy_price' => 48000, 'sell_price' => 65000, 'stock' => 55, 'min_stock' => 15, 'rack' => 'D-02-1'],
 
             // Selang & Hose Hidrolik

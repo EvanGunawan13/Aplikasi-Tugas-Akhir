@@ -60,12 +60,17 @@
                            class="w-full text-sm rounded-xl border-slate-200 focus:border-blue-500 focus:ring-blue-500 py-2.5 px-3">
                 </div>
 
-                <!-- Checkbox / Nama Validasi Petugas Gudang -->
+                <!-- Pilihan Validasi Petugas Gudang -->
                 <div>
                     <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Divalidasi Fisik Oleh Petugas Gudang *</label>
-                    <input type="text" name="validated_by_warehouse" value="{{ old('validated_by_warehouse', 'Budi Santoso (Petugas Gudang)') }}" required 
-                           placeholder="Nama petugas gudang yang memeriksa fisik..." 
-                           class="w-full text-sm rounded-xl border-slate-200 focus:border-blue-500 focus:ring-blue-500 py-2.5 px-3">
+                    <select name="validated_by_warehouse" required class="w-full text-sm rounded-xl border-slate-200 focus:border-blue-500 focus:ring-blue-500 py-2.5 px-3">
+                        <option value="">Pilih Petugas Gudang...</option>
+                        @foreach ($warehouseUsers as $wu)
+                            <option value="{{ $wu->name }}" {{ old('validated_by_warehouse') == $wu->name ? 'selected' : '' }}>
+                                {{ $wu->name }}
+                            </option>
+                        @endforeach
+                    </select>
                 </div>
 
                 <div class="sm:col-span-2">

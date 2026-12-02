@@ -70,7 +70,20 @@ class ProductRackController extends Controller
 
     public function destroy(Product $product, Rack $rack)
     {
+        $wasPrimary = ProductRack::where('product_id', $product->id)
+            ->where('rack_id', $rack->id)
+            ->value('is_primary');
+
         ProductRack::where('product_id', $product->id)->where('rack_id', $rack->id)->delete();
+
+        // Jika rak utama dilepas dan masih ada rak lain, otomatis jadikan rak lain sebagai rak utama
+        if ($wasPrimary) {
+            $nextRack = ProductRack::where('product_id', $product->id)->first();
+            if ($nextRack) {
+                $nextRack->update(['is_primary' => true]);
+            }
+        }
+
         ActivityLog::record('remove_rack', 'warehouse', "Menghapus barang {$product->code} dari rak {$rack->code}");
 
         return back()->with('success', "Barang berhasil dilepas dari rak {$rack->code}.");

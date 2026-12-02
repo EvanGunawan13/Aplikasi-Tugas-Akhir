@@ -25,7 +25,7 @@ class PartnerOutput extends Model
 
     public function partnerCompany()
     {
-        return $this->belongsTo(PartnerCompany::class);
+        return $this->belongsTo(PartnerCompany::class)->withTrashed();
     }
 
     public function items()

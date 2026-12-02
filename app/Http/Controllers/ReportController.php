@@ -37,8 +37,16 @@ class ReportController extends Controller
                 $endDate = $today->copy()->subMonth()->endOfMonth()->toDateString();
                 break;
             case 'custom':
-                $startDate = $request->input('start_date', $today->toDateString());
-                $endDate = $request->input('end_date', $today->toDateString());
+                $validated = $request->validate([
+                    'start_date' => 'required|date',
+                    'end_date' => 'required|date|after_or_equal:start_date',
+                ], [
+                    'start_date.date' => 'Format tanggal awal tidak valid.',
+                    'end_date.date' => 'Format tanggal akhir tidak valid.',
+                    'end_date.after_or_equal' => 'Tanggal akhir tidak boleh lebih awal dari tanggal awal.',
+                ]);
+                $startDate = $validated['start_date'];
+                $endDate = $validated['end_date'];
                 break;
             case 'today':
             default:

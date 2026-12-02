@@ -16,6 +16,14 @@
         <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm h-fit">
             <h3 class="font-bold text-slate-800 text-base mb-4">Form Koreksi Stok</h3>
 
+            @if ($errors->any())
+                <div class="mb-4 p-3 bg-rose-50 border-l-4 border-rose-500 text-rose-700 text-xs rounded">
+                    @foreach ($errors->all() as $error)
+                        <p>{{ $error }}</p>
+                    @endforeach
+                </div>
+            @endif
+
             <form method="POST" action="{{ route('stock.adjustment.store') }}" class="space-y-4">
                 @csrf
 

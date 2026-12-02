@@ -86,6 +86,10 @@ class RackController extends Controller
 
     public function destroy(Rack $rack)
     {
+        if ($rack->products()->exists()) {
+            return back()->with('error', "Rak {$rack->code} tidak dapat dihapus karena masih berisi barang. Pindahkan atau lepas barang terlebih dahulu.");
+        }
+
         $code = $rack->code;
         $rack->delete();
         ActivityLog::record('delete', 'rack', "Menghapus rak gudang {$code}");

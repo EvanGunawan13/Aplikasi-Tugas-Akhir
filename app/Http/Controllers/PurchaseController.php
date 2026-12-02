@@ -43,8 +43,9 @@ class PurchaseController extends Controller
     {
         $suppliers = Supplier::all();
         $products = Product::where('is_active', true)->orderBy('name')->get();
+        $warehouseUsers = \App\Models\User::where('role', 'petugas_gudang')->where('is_active', true)->orderBy('name')->get();
 
-        return view('purchases.create', compact('suppliers', 'products'));
+        return view('purchases.create', compact('suppliers', 'products', 'warehouseUsers'));
     }
 
     public function store(Request $request)

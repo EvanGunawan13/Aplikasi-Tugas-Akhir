@@ -29,7 +29,7 @@ class StockService
         }
 
         // Kunci baris produk untuk mencegah race condition
-        $product = Product::where('id', $productId)->lockForUpdate()->firstOrFail();
+        $product = Product::withTrashed()->where('id', $productId)->lockForUpdate()->firstOrFail();
 
         if ($product->stock < $qty) {
             throw new Exception("Stok {$product->name} tidak mencukupi (tersedia {$product->stock}).");
@@ -71,7 +71,7 @@ class StockService
             throw new Exception("Jumlah kuantitas harus lebih dari 0.");
         }
 
-        $product = Product::where('id', $productId)->lockForUpdate()->firstOrFail();
+        $product = Product::withTrashed()->where('id', $productId)->lockForUpdate()->firstOrFail();
 
         $stockBefore = $product->stock;
         $stockAfter = $stockBefore + $qty;
@@ -111,7 +111,7 @@ class StockService
         }
 
         return DB::transaction(function () use ($productId, $newStock, $reason, $userId) {
-            $product = Product::where('id', $productId)->lockForUpdate()->firstOrFail();
+            $product = Product::withTrashed()->where('id', $productId)->lockForUpdate()->firstOrFail();
 
             $stockBefore = $product->stock;
             $stockAfter = $newStock;

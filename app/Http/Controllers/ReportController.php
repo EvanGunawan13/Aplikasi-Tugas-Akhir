@@ -69,9 +69,19 @@ class ReportController extends Controller
      */
     public function downloadPdf(Request $request)
     {
-        $startDate = $request->input('start_date', Carbon::today()->toDateString());
-        $endDate = $request->input('end_date', Carbon::today()->toDateString());
-        $type = $request->input('type', 'all');
+        $validated = $request->validate([
+            'start_date' => 'required|date',
+            'end_date' => 'required|date|after_or_equal:start_date',
+            'type' => 'nullable|in:all,sale,partner_out,purchase',
+        ], [
+            'start_date.date' => 'Format tanggal awal tidak valid.',
+            'end_date.date' => 'Format tanggal akhir tidak valid.',
+            'end_date.after_or_equal' => 'Tanggal akhir tidak boleh lebih awal dari tanggal awal.',
+        ]);
+
+        $startDate = $validated['start_date'];
+        $endDate = $validated['end_date'];
+        $type = $validated['type'] ?? 'all';
 
         $reportData = $this->reportService->getTransactionSummary($startDate, $endDate, $type);
         $settings = Setting::pluck('value', 'key');

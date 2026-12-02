@@ -337,9 +337,24 @@
                     });
             },
 
-            addFirstSearchResult() {
-                if (this.products.length > 0 && this.products[0].stock > 0) {
-                    this.addToCart(this.products[0]);
+            async addFirstSearchResult() {
+                const q = this.searchQuery.trim();
+                if (!q) return;
+
+                try {
+                    const res = await fetch(`/api/items/search?q=${encodeURIComponent(q)}`);
+                    const data = await res.json();
+                    this.products = data;
+
+                    if (data.length > 0) {
+                        const exactMatch = data.find(p => p.code.toLowerCase() === q.toLowerCase());
+                        const target = exactMatch || (data.length === 1 ? data[0] : null);
+                        if (target && target.stock > 0) {
+                            this.addToCart(target);
+                        }
+                    }
+                } catch (e) {
+                    // Abaikan jika gagal fetch
                 }
             },
 

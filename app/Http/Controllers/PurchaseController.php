@@ -7,6 +7,7 @@ use App\Models\Supplier;
 use App\Models\Product;
 use App\Services\PurchaseService;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 use Exception;
 
 class PurchaseController extends Controller
@@ -55,7 +56,14 @@ class PurchaseController extends Controller
             'purchase_date' => 'required|date',
             'supplier_doc_no' => 'nullable|string|max:100',
             'notes' => 'nullable|string',
-            'validated_by_warehouse' => 'required|string|max:100',
+            'validated_by_warehouse' => [
+                'required',
+                'string',
+                'max:100',
+                Rule::exists('users', 'name')->where(function ($query) {
+                    $query->where('role', 'petugas_gudang')->where('is_active', true);
+                }),
+            ],
             'items' => 'required|array|min:1',
             'items.*.product_id' => 'required|exists:products,id',
             'items.*.qty' => 'required|integer|min:1',

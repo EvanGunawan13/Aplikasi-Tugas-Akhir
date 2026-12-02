@@ -85,6 +85,11 @@ class UserController extends Controller
             return back()->with('error', 'Anda tidak dapat menonaktifkan akun Anda sendiri.');
         }
 
+        // Pemilik satu-satunya tidak boleh mengubah rolenya sendiri
+        if ($user->role === 'pemilik' && $validated['role'] !== 'pemilik' && User::where('role', 'pemilik')->count() <= 1) {
+            return back()->with('error', 'Role tidak dapat diubah karena sistem harus memiliki minimal satu Pemilik.');
+        }
+
         $updateData = [
             'name' => $validated['name'],
             'username' => $validated['username'],

@@ -351,6 +351,10 @@
                         const target = exactMatch || (data.length === 1 ? data[0] : null);
                         if (target && target.stock > 0) {
                             this.addToCart(target);
+                            if (this.searchQuery.trim() === q) {
+                                this.searchQuery = '';
+                                this.searchItems();
+                            }
                         }
                     }
                 } catch (e) {

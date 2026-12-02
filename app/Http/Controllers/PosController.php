@@ -9,6 +9,7 @@ use App\Models\Setting;
 use App\Services\SaleService;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 use Exception;
 
 class PosController extends Controller
@@ -44,9 +45,10 @@ class PosController extends Controller
             'payment_method' => 'required|in:tunai,transfer,qris',
             'idempotency_key' => 'required|string|max:64',
             'items' => 'required|array|min:1',
-            'items.*.product_id' => 'required|exists:products,id',
+            'items.*.product_id' => ['required', Rule::exists('products', 'id')->whereNull('deleted_at')],
             'items.*.qty' => 'required|integer|min:1',
         ], [
+            'items.*.product_id.exists' => 'Barang tidak ditemukan atau sudah dihapus.',
             'idempotency_key.required' => 'Token transaksi tidak valid.',
             'items.required' => 'Keranjang belanja masih kosong.',
             'paid_amount.required' => 'Jumlah uang yang dibayarkan wajib diisi.',

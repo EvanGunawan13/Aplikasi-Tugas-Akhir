@@ -8,6 +8,7 @@ use App\Models\Rack;
 use App\Models\StockAdjustment;
 use App\Services\StockService;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 use Exception;
 
 class StockController extends Controller
@@ -80,10 +81,11 @@ class StockController extends Controller
     public function storeAdjustment(Request $request)
     {
         $validated = $request->validate([
-            'product_id' => 'required|exists:products,id',
+            'product_id' => ['required', Rule::exists('products', 'id')->whereNull('deleted_at')],
             'stock_after' => 'required|integer|min:0',
             'reason' => 'required|string|min:3|max:500',
         ], [
+            'product_id.exists' => 'Barang tidak ditemukan atau sudah dihapus.',
             'reason.required' => 'Alasan koreksi stok wajib diisi.',
             'stock_after.min' => 'Stok akhir fisik tidak boleh negatif.',
         ]);

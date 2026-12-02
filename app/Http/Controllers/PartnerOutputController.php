@@ -7,6 +7,7 @@ use App\Models\PartnerCompany;
 use App\Models\Product;
 use App\Services\PartnerOutputService;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 use Exception;
 
 class PartnerOutputController extends Controller
@@ -55,9 +56,10 @@ class PartnerOutputController extends Controller
             'delivery_fee' => 'nullable|numeric|min:0',
             'notes' => 'nullable|string',
             'items' => 'required|array|min:1',
-            'items.*.product_id' => 'required|exists:products,id',
+            'items.*.product_id' => ['required', Rule::exists('products', 'id')->whereNull('deleted_at')],
             'items.*.qty' => 'required|integer|min:1',
         ], [
+            'items.*.product_id.exists' => 'Barang tidak ditemukan atau sudah dihapus.',
             'items.required' => 'Minimal harus ada 1 barang keluar.',
         ]);
 

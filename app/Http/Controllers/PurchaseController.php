@@ -65,10 +65,11 @@ class PurchaseController extends Controller
                 }),
             ],
             'items' => 'required|array|min:1',
-            'items.*.product_id' => 'required|exists:products,id',
+            'items.*.product_id' => ['required', Rule::exists('products', 'id')->whereNull('deleted_at')],
             'items.*.qty' => 'required|integer|min:1',
             'items.*.buy_price' => 'nullable|numeric|min:0',
         ], [
+            'items.*.product_id.exists' => 'Barang tidak ditemukan atau sudah dihapus.',
             'validated_by_warehouse.required' => 'Fisik barang wajib divalidasi oleh petugas gudang.',
             'items.required' => 'Minimal harus ada 1 barang pembelian.',
         ]);
